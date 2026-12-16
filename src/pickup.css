@@ -1,0 +1,324 @@
+/* The scroll distance lives outside the clipped artwork. */
+.pickup-track {
+  position: relative;
+  overflow-anchor: none;
+}
+.js:not(.calm) .pickup-track:after {
+  display: block;
+  content: '';
+  height: clamp(1300px, 235svh, 2870px);
+}
+.js:not(.calm) .pickup-track .hero {
+  position: sticky;
+  top: 0;
+}
+.hero .sky {
+  z-index: -4;
+}
+.hero .floaters {
+  z-index: -2;
+}
+.hero .hero-base {
+  z-index: 2;
+}
+.hero .hero-copy {
+  pointer-events: none;
+}
+.hero .hero-actions,
+.hero .hero-copy h1,
+.hero .hero-copy p {
+  pointer-events: auto;
+}
+.hero .hero-actions[inert] {
+  pointer-events: none;
+}
+.hero .hero-sub,
+.hero .hero-actions,
+.hero .location,
+.hero #main-title {
+  will-change: opacity, transform;
+}
+.hero #main-title {
+  transform-origin: center;
+}
+.pickup-rig,
+.roof-plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(15vw, 25svh);
+  aspect-ratio: 980/524;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 0 0;
+  will-change: transform;
+  transform: translate(calc(79vw - 50%), calc(80svh - 100%));
+}
+.pickup-rig {
+  z-index: -1;
+}
+.roof-plane {
+  z-index: -3;
+}
+.van-skin,
+.van-image {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.van-skin {
+  transform: scaleX(-1);
+  filter: hue-rotate(28deg) saturate(0.91);
+  transform-origin: center;
+}
+.rig-shadow {
+  position: absolute;
+  width: 107%;
+  height: 6.2%;
+  left: -2%;
+  bottom: -1%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #122b0bbf 0%, #18331182 45%, #0c2a0a00 73%);
+  filter: blur(2.5px);
+}
+.tyre {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  width: 15.6%;
+  background-image: url(/assets/van.webp);
+  background-repeat: no-repeat;
+  background-size: 641.026% auto;
+  transform: rotate(var(--spin, 0rad));
+}
+.tyre-front {
+  left: 72.2%;
+  top: 69.62%;
+  background-position: 85.545% 98.36%;
+}
+.tyre-back {
+  left: 14.75%;
+  top: 70.5%;
+  background-position: 17.477% 99.59%;
+}
+/* The far rim sits behind the objects. The near wall hides them as they drop. */
+.hatch {
+  position: absolute;
+  left: 38%;
+  width: 54%;
+  bottom: 98.4%;
+  height: 11%;
+  transform: scaleY(var(--open, 0));
+  transform-origin: center bottom;
+  background: linear-gradient(
+    180deg,
+    #2b7730 1%,
+    #164620 10%,
+    #052e19 35%,
+    #0b3820 70%,
+    #11532e 84%,
+    #459644 86%
+  );
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+  border-radius: 10% 10% 0 0;
+}
+.hatch:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(94deg, #53a363 2%, transparent 9% 91%, #53a363 98%);
+  box-shadow: inset 0 2px 0 #9dc593;
+}
+.spark {
+  position: absolute;
+  left: 65%;
+  top: 0;
+  width: 2.2%;
+  aspect-ratio: 1;
+  border-radius: 70% 5%;
+  transform-origin: center;
+  background: #359d43;
+  opacity: 0;
+}
+.s2 {
+  background: #f9c737;
+  width: 1.7%;
+  border-radius: 50%;
+}
+.s3 {
+  background: #68b835;
+  width: 2.4%;
+}
+.hero .pickup-play {
+  min-height: 42px;
+  background: #10351caa;
+  border: 1px solid #ffffff70;
+}
+.pickup-play .icon {
+  width: 1em;
+  height: 1em;
+}
+.pickup-play:hover {
+  background: var(--pine);
+}
+
+/* Show one quadrant of the shared transparent sheet per object. */
+.pickup-sprite {
+  display: block;
+  aspect-ratio: 1;
+  background: url(/assets/pickup-items.png) no-repeat var(--tile) / 200% 200%;
+}
+.motorbike {
+  --tile: left top;
+  --angle: -8deg;
+  --delay: -4s;
+  --t: 5.6s;
+}
+.car {
+  --tile: right top;
+  --angle: 7deg;
+  --t: 5.2s;
+}
+.food-waste {
+  --tile: left bottom;
+  --angle: -8deg;
+  --delay: -1s;
+}
+.bio-waste {
+  --tile: right bottom;
+  --angle: 12deg;
+  --delay: -2.6s;
+}
+.e-waste {
+  --angle: 9deg;
+  --delay: -3.7s;
+}
+.bottle {
+  --angle: -5deg;
+  --delay: -1s;
+  --t: 5s;
+}
+.box {
+  --angle: 10deg;
+  --delay: -3s;
+  --t: 5.8s;
+}
+.paper {
+  --angle: -9deg;
+  --delay: -4.2s;
+  --t: 5.6s;
+}
+.can {
+  --angle: -55deg;
+  --delay: -1.8s;
+  --t: 4.3s;
+}
+/* Leave both sides of the headline free for the wide layout. */
+@media (min-width: 701px) {
+  .hero h1 {
+    font-size: min(7.15vw, 12.3svh, 10.5rem);
+  }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .hero-actions .button {
+    font-size: 0.94rem;
+    padding: 0 1em;
+    min-height: 48px;
+  }
+  .hero-sub {
+    font-size: min(2.15vw, 1.12rem);
+  }
+}
+@media (max-width: 700px) {
+  .hero h1 {
+    font-size: min(11.55vw, 6.8svh);
+  }
+  .hero .object {
+    --dy: min(0.45svh, 4px);
+  }
+  .hero .hero-base {
+    bottom: 8px;
+    pointer-events: none;
+  }
+  .hero .hero-base a,
+  .hero .hero-base button {
+    pointer-events: auto;
+    min-height: 36px;
+  }
+}
+@media (max-width: 700px) and (max-height: 745px) {
+  .hero .hero-copy {
+    top: 44.5%;
+  }
+  .topbar {
+    height: 60px;
+  }
+  .hero-sub {
+    font-size: min(4.2vw, 1rem);
+    line-height: 1.4;
+    margin: 14px auto;
+  }
+  .hero .location {
+    font-size: 0.775rem;
+    margin-bottom: 12px;
+    padding: 5px 10px;
+  }
+  .hero .hero-actions .button {
+    min-height: 44px;
+  }
+}
+@media (max-height: 619px) and (orientation: landscape) {
+  .topbar,
+  .scrolled .topbar {
+    height: clamp(44px, 12svh, 62px);
+  }
+  .hero .landscape {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    left: 0;
+  }
+  .hero .location {
+    display: none;
+  }
+  .hero .hero-copy {
+    top: 46%;
+  }
+  .hero h1 {
+    font-size: min(7vw, 11svh);
+  }
+  .hero-sub {
+    font-size: min(2.12vw, 3.45svh, 16px);
+    margin: 2svh auto;
+    line-height: 1.3;
+  }
+  .hero .hero-actions .button {
+    min-height: 34px;
+    padding: 0 0.8em;
+    font-size: min(2.2vw, 13px);
+  }
+  .hero .hero-base {
+    bottom: 5px;
+    height: 36px;
+  }
+  .hero .pickup-play {
+    min-height: 34px;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  .hero .motion-toggle {
+    height: 34px;
+    width: 34px;
+  }
+}
+@media (max-height: 520px) {
+  .js:not(.calm) .pickup-track:after {
+    height: 1160px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-ok) .pickup-track:after {
+    display: none;
+  }
+}
