@@ -1,3 +1,7 @@
+// Measurements in the truck photo. The loading edge is below the roof rails.
+export const truck = { width: 1438, height: 608, roofHeight: 570, wheelRadius: 98 }
+const bedRatio = truck.roofHeight / truck.width
+
 // Each wide-screen slot is [x, y, width, max height-based width] in percentages.
 // Portrait slots are [row, x%, vertical fraction within row, width%].
 export const cargo = [
@@ -108,10 +112,10 @@ export function createPickup(hero) {
     range = Math.max(1, hero.parentElement.offsetHeight - h)
     plateHeight = sky.offsetHeight || Math.min(w * 0.56, h)
     // All coordinates describe the bottom centre of the two wheels on the ridge.
-    waitingWidth = portrait ? Math.min(w * 0.235, h * 0.15) : Math.min(w * 0.145, h * 0.233)
-    loadingWidth = Math.min(w * (portrait ? 0.7 : 0.39), h * (landscape ? 0.45 : 0.55))
-    startX = w * (portrait ? 0.82 : 0.79)
-    stopX = w * 0.5 - loadingWidth * 0.13
+    waitingWidth = portrait ? Math.min(w * 0.3, h * 0.19) : Math.min(w * 0.19, h * 0.285)
+    loadingWidth = Math.min(w * (portrait ? 0.88 : 0.45), h * (landscape ? 0.57 : 0.66))
+    startX = w * (portrait ? 0.8 : 0.79)
+    stopX = w * 0.5
     parkY = h - plateHeight * 0.202
     loadY =
       h -
@@ -127,7 +131,7 @@ export function createPickup(hero) {
     const header = document.querySelector('.topbar').offsetHeight
     const rows = {
       top: [header, copyTop],
-      bottom: [copyTop + copy.offsetHeight, parkY - waitingWidth * 0.57],
+      bottom: [copyTop + copy.offsetHeight, parkY - waitingWidth * (truck.height / truck.width + 0.03)],
     }
     props.forEach((item, index) => {
       const order = portrait ? portraitOrder.indexOf(item.name) : index
@@ -158,13 +162,15 @@ export function createPickup(hero) {
     const target = still ? 0 : clamp(scroll / range)
     if (target === 1 && lastP === 1) return false
     // Blend discrete mouse-wheel ticks without delaying jumps to another section.
-    const now = performance.now(),
-      dt = Math.min(48, now - lastTime)
-    lastTime = now
+    const now = performance.now()
+    // Start gently after idle. Slow frames can catch up faster during
+    // approach, then advance by at most a third of a drop at a time.
+    const dt = lastTime ? Math.min(lastP < firstDrop ? 160 : 85, now - lastTime) : 16
     const gap = Math.abs(target - lastP)
     const jump = still || lastP < 0 || gap < 0.00035 || scroll > range + h * 0.15 || target === 0
     const step = Math.min(dt / 3700, gap * (1 - Math.exp(-dt / 50)))
     const p = jump ? target : lastP + Math.sign(target - lastP) * step
+    lastTime = p === target ? 0 : now
     lastP = p
     const arrive = ease(span(p, 0.008, 0.16)),
       leave = span(p, 0.86, 0.995)
@@ -200,7 +206,10 @@ export function createPickup(hero) {
       ((startX - stopX) * Math.log(mix(waitingWidth, loadingWidth, arrive) / waitingWidth)) /
       Math.max(1, loadingWidth - waitingWidth)
     const spinOut = ((stopX - x) * Math.min(1, leave * 100)) / (loadingWidth * (1 - 0.095 * departure))
-    rig.style.setProperty('--spin', (spinIn + Math.max(0, spinOut)) / 0.078 + 'rad')
+    rig.style.setProperty(
+      '--spin',
+      (-(spinIn + Math.max(0, spinOut)) * truck.width) / truck.wheelRadius + 'rad',
+    )
     sky.style.transform = 'scale(' + (1 + (portrait ? 0.22 : 0.048) * arrive + 0.03 * departure) + ')'
     const intro = ease(span(p, 0.012, 0.16))
     const fade = 1 - ease(span(p, 0, 0.055))
@@ -209,10 +218,8 @@ export function createPickup(hero) {
     title.style.transform = 'translate3d(0,' + raise * intro + 'px,0) scale(' + mix(1, compact, intro) + ')'
     title.style.opacity = portrait ? 1 - ease(span(p, 0.43, 0.51)) + ease(span(p, 0.82, 0.93)) : 1
     const drift = 1 - ease(span(p, 0, 0.155))
-    // The opening spans 38–92% of the body. Follow its centre and the
-    // actual roof edge, including the suspension movement on each landing.
-    const hatchX = x + cabWidth * 0.15
-    const roof = y - (cabWidth * 524 * (1 - squash)) / 980
+    // The hatch is centred between the cab and the compactor arm.
+    const roof = y - cabWidth * bedRatio * (1 - squash)
     for (const item of props) {
       const { el, start, end } = item
       const t = span(p, start, end)
@@ -226,14 +233,14 @@ export function createPickup(hero) {
       const fromX = item.x + mx * parallax
       let fromY = item.y + my * parallax
       if (portrait && !high) {
-        const shelf = loadY - loadingWidth * 0.535
+        const shelf = loadY - loadingWidth * bedRatio
         fromY = mix(fromY, Math.min(h * 0.52, shelf - item.width * 0.68 - 14), ease(span(p, 0.025, 0.155)))
       }
       // Reach the centre of the opening before the vertical drop. The object
       // descends behind the vehicle itself instead of fading out in the air.
       // Let the high items pass down the sides of the headline first.
       const k = ease(span(t, high && !portrait ? 0.21 : 0, 0.7))
-      const tx = mix(fromX, hatchX, k)
+      const tx = mix(fromX, x, k)
       const lift = high ? 0 : Math.max(0, fromY - h * 0.415)
       const mid = Math.min(roof - loadingWidth * 0.23, h * 0.44)
       const above = roof - loadingWidth * 0.17

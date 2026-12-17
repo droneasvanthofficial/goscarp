@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Stage } from './Shared.jsx'
-import { steps } from './data.js'
+import { content } from './data.js'
 import { watchViewport } from './motion.js'
 
 function trackLength(section) {
@@ -10,6 +10,7 @@ function trackLength(section) {
 }
 
 export default function HowItWorks({ calm }) {
+  const { how, steps } = content
   const section = useRef(null)
   const stage = useRef(null)
   const scrollTarget = useRef(null)
@@ -65,16 +66,16 @@ export default function HowItWorks({ calm }) {
     <section id="how" aria-labelledby="how-title" ref={section}>
       <div className="how-inner wrap">
         <div className="guide">
-          <div className="eyebrow">How it works</div>
+          <div className="eyebrow">{how.label}</div>
           <h2 id="how-title">
-            From your door
+            {how.heading}
             <br />
-            to <em>something more.</em>
+            {how.connector} <em>{how.accent}</em>
           </h2>
           <div className="steps" role="group" aria-label="Pickup steps">
             {steps.map(({ title, detail }, i) => (
               <button
-                key={title}
+                key={i}
                 className={step === i ? 'step active' : 'step'}
                 aria-pressed={step === i}
                 onClick={() => selectStep(i)}

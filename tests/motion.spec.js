@@ -115,6 +115,11 @@ for (const [width, height] of [
     await page.goto('/')
     const rig = page.locator('.pickup-rig')
     await expect(rig).toBeInViewport()
+    const wheels = rig.locator('.tyre')
+    await expect(wheels).toHaveCount(2)
+    const orientation = () =>
+      wheels.evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).transform))
+    const parked = await orientation()
     const objects = page.locator('.floaters .object:visible')
     await expect(objects).toHaveCount(9)
     const original = await rig.boundingBox()
@@ -125,6 +130,9 @@ for (const [width, height] of [
     await expect(page.locator('.car')).toBeHidden()
     await expect(actions).toHaveAttribute('inert', '')
     expect((await rig.boundingBox()).width).toBeGreaterThan(original.width)
+    const arrived = await orientation()
+    expect(arrived[0]).not.toBe(parked[0])
+    expect(arrived[0]).toBe(arrived[1])
     for (const name of ['e-waste', 'box', 'bottle', 'bio-waste']) {
       await expect(page.locator('.' + name)).toBeInViewport()
     }
@@ -136,6 +144,7 @@ for (const [width, height] of [
     await expect(page.locator('.bio-waste')).toBeInViewport()
     await scrollTrack(page, '#home', 0)
     await expect(objects).toHaveCount(9)
+    await expect.poll(orientation).toEqual(parked)
     await expect(actions).not.toHaveAttribute('inert')
     await expect(page.locator('.hero-actions .primary')).toBeVisible()
     await expect(page.locator('.hero-actions .primary')).toBeInViewport()
@@ -161,10 +170,14 @@ for (const [width, height, firstFive] of [
             page.locator('.' + name).evaluate((el) => {
               const box = el.getBoundingClientRect()
               const hatch = document.querySelector('.hatch').getBoundingClientRect()
-              const roof = document.querySelector('.pickup-rig').getBoundingClientRect().top
+              const truck = document.querySelector('.pickup-vehicle').getBoundingClientRect()
+              // The roof rail sits 38 px below the top of the 608 px vehicle artwork.
+              const roof = truck.top + truck.height * (38 / 608)
               const centre = box.left + box.width / 2
               return (
                 getComputedStyle(el).visibility === 'visible' &&
+                Math.abs(hatch.bottom - roof) < 1 &&
+                Math.abs(hatch.left + hatch.width / 2 - truck.left - truck.width / 2) < 1 &&
                 hatch.height > 10 &&
                 Math.abs(centre - hatch.left - hatch.width / 2) < 5 &&
                 box.top < roof &&

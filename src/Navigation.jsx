@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AppLink, Brand, Icon } from './Shared.jsx'
-import { email, navigation, pickupTel } from './data.js'
+import { content } from './data.js'
 import { watchViewport } from './motion.js'
 
 function Links({ current }) {
-  return navigation.map(({ id, title }) => (
+  return content.navigation.map(({ id, title }) => (
     <a key={id} href={'#' + id} aria-current={current === id ? 'location' : undefined}>
       {title}
     </a>
@@ -20,14 +20,14 @@ export function Header({ calm }) {
 
   useLayoutEffect(() => {
     const home = document.getElementById('home')
-    const sections = navigation.map(({ id }) => document.getElementById(id))
+    const sections = content.navigation.map(({ id }) => document.getElementById(id))
     const controller = new AbortController()
     watchViewport(() => {
       setScrolled(scrollY >= Math.max(22, home.offsetHeight - innerHeight + 30))
       setCurrent(sections.findLast((el) => el.getBoundingClientRect().top <= innerHeight * 0.38)?.id)
     }, controller.signal)
     return () => controller.abort()
-  }, [calm])
+  }, [calm, content.navigation])
 
   useEffect(() => {
     if (!expanded) return
@@ -93,6 +93,7 @@ export function Header({ calm }) {
 }
 
 export function Footer({ openModal, calm, toggleMotion }) {
+  const { company, contact, pickupTel, officeTel } = content
   return (
     <footer>
       <div className="wrap">
@@ -102,7 +103,7 @@ export function Footer({ openModal, calm, toggleMotion }) {
             <p>
               An initiative by
               <br />
-              Zovial Imperium Private Limited
+              {company.name}
             </p>
           </div>
           <div className="foot-links">
@@ -111,14 +112,14 @@ export function Footer({ openModal, calm, toggleMotion }) {
           </div>
           <div className="foot-links">
             <b>Contact us</b>
-            <a href={pickupTel}>Pickup &nbsp; +91 70926 16326</a>
-            <a href="tel:+917092629836">Office &nbsp; +91 70926 29836</a>
-            <a href={'mailto:' + email}>{email}</a>
+            <a href={pickupTel}>Pickup &nbsp; {contact.pickup}</a>
+            <a href={officeTel}>Office &nbsp; {contact.office}</a>
+            <a href={'mailto:' + contact.email}>{contact.email}</a>
           </div>
           <AppLink />
         </div>
         <div className="foot-bottom">
-          <span>© 2026 Zovial Imperium Private Limited</span>
+          <span>{company.copyright}</span>
           <button aria-haspopup="dialog" onClick={() => openModal('registry')}>
             Company registry
           </button>

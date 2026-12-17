@@ -1,30 +1,34 @@
-export const appUrl = 'https://play.google.com/store/apps/details?id=com.emergent.scrapifypickup.j88y76'
-export const pickupTel = 'tel:+917092616326'
-export const email = 'zovialprivatelimited@gmail.com'
+// One published snapshot per page load. Keep section targets fixed as the labels change.
+export let content
 
-// When replacing the original site, avoid sending visitors back to this very section.
-const onZovial = ['www.zovial.in', 'zovial.in'].includes(window.location.hostname)
-export const partnerUrl =
-  import.meta.env.VITE_PARTNER_URL || (onZovial ? null : 'https://www.zovial.in/#community')
+export function configureContent(data, preview, selected) {
+  const { contact, how, collection, mission, partner } = data
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date())
+  const samplesOnly = data.banners.every(event => event.example)
+  const published = data.events.enabled
+    ? data.banners.filter(event => event.enabled && event.example === samplesOnly && (!event.date || event.date >= today))
+    : []
+  // Allow inspecting an unpublished or expired banner without showing it on the public page.
+  const editing = preview === 'events'
+  const banners = editing && data.banners[selected] && !published.includes(data.banners[selected])
+    ? data.banners : published
+  const onZovial = ['www.zovial.in', 'zovial.in'].includes(window.location.hostname)
+  const originalForm = contact.partnerUrl === 'https://www.zovial.in/#community'
 
-export const navigation = [
-  { id: 'how', title: 'How it works' },
-  { id: 'materials', title: 'What we collect' },
-  { id: 'mission', title: 'Our mission' },
-  { id: 'community', title: 'Partner with us' },
-]
-
-export const steps = [
-  {
-    title: 'Choose a pickup time',
-    detail: 'Select your materials, date and time in the GO SCRAP app. You can also book by phone.',
-  },
-  {
-    title: 'Meet us at your door',
-    detail: 'Our team collects your sorted scrap and weighs it on a digital scale in front of you.',
-  },
-  {
-    title: 'Get paid on the spot',
-    detail: 'Choose instant cash or Green Points. We send your materials on for recycling or reuse.',
-  },
-]
+  content = {
+    ...data,
+    banners,
+    previewEvent: editing ? banners.indexOf(data.banners[selected]) : -1,
+    navigation: [
+      ...(banners.length || editing ? [{ id: 'events', title: 'Events' }] : []),
+      { id: 'how', title: how.label },
+      { id: 'materials', title: collection.heading },
+      { id: 'mission', title: mission.label },
+      { id: 'community', title: partner.label },
+    ],
+    pickupTel: 'tel:' + contact.pickup.replace(/[^+\d]/g, ''),
+    officeTel: 'tel:' + contact.office.replace(/[^+\d]/g, ''),
+    // On the original domain the default appointment link leads back here.
+    partnerUrl: import.meta.env.VITE_PARTNER_URL || (onZovial && originalForm ? null : contact.partnerUrl),
+  }
+}

@@ -7,19 +7,60 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/')
 })
 
-test('page through materials and book from a keyboard-selected item', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 820 })
-  const shelf = page.getByRole('region', { name: 'Recyclable materials' })
-  const previous = button(page, 'Previous materials')
-  const next = button(page, 'Next materials')
-  await expect(shelf.getByRole('button')).toHaveCount(8)
-  await expect(previous).toBeDisabled()
-  await next.click()
-  await expect(next).toBeDisabled()
-  await expect(previous).toBeEnabled()
+for (const [width, height, columns] of [
+  [1280, 720, 4],
+  [1440, 900, 4],
+  [844, 390, 4],
+  [768, 1024, 4],
+  [390, 844, 2],
+  [320, 568, 2],
+]) {
+  test('all eight materials fit in equal cards at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/#materials')
+    const grid = page.getByRole('region', { name: 'Recyclable materials' })
+    const cards = grid.getByRole('button')
+    await expect(cards).toHaveCount(8)
+    await page.evaluate(() => document.fonts.ready)
+    await expect.poll(() => page.locator('#materials .eyebrow').evaluate((label) => {
+      return label.getBoundingClientRect().top >= document.querySelector('#masthead').getBoundingClientRect().bottom
+    })).toBe(true)
+    await expect(grid).toBeInViewport({ ratio: 0.999 })
+    const boxes = await cards.evaluateAll((nodes) => nodes.map((card) => {
+      const { x, y, width, height } = card.getBoundingClientRect()
+      return { x, y, width, height, clipped: card.scrollWidth > card.clientWidth || card.scrollHeight > card.clientHeight }
+    }))
+    expect(new Set(boxes.map((box) => box.x)).size).toBe(columns)
+    expect(new Set(boxes.map((box) => box.y)).size).toBe(8 / columns)
+    for (const box of boxes) {
+      expect(Math.abs(box.width - boxes[0].width)).toBeLessThan(1)
+      expect(Math.abs(box.height - boxes[0].height)).toBeLessThan(1)
+      expect(box.x).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width).toBeLessThanOrEqual(width)
+      expect(box.clipped).toBe(false)
+    }
+    await cards.first().press('ArrowDown')
+    await expect(cards.nth(columns)).toBeFocused()
+    await page.keyboard.press('ArrowUp')
+    await expect(cards.first()).toBeFocused()
+  })
+}
 
-  const glass = button(shelf, 'View glass collection details')
-  const electronics = button(shelf, 'View e-waste collection details')
+test('the materials heading is visible without waiting for a scroll animation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.reload()
+  const header = page.locator('#materials .section-head')
+  await expect(header).toHaveCSS('opacity', '1')
+  await page.goto('/#materials')
+  await expect(header.getByRole('heading', { name: 'What we collect' })).toBeInViewport({ ratio: 1 })
+  await expect(header).toHaveCSS('opacity', '1')
+})
+
+test('book a pickup from a keyboard-selected material', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 820 })
+  await page.goto('/#materials')
+  const glass = button(page, 'View glass collection details')
+  const electronics = button(page, 'View e-waste collection details')
   await expect(glass).toBeInViewport()
   await glass.press('ArrowRight')
   await expect(electronics).toBeFocused()
@@ -39,8 +80,6 @@ test('page through materials and book from a keyboard-selected item', async ({ p
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
   await expect(electronics).toBeFocused()
-  await previous.click()
-  await expect(previous).toBeDisabled()
 })
 
 test('walkthrough starts paused, plays, seeks and opens booking', async ({ page }) => {
@@ -91,7 +130,7 @@ test('community and bulk pickup links point to the external appointment form', a
   const community = page.locator('#community').getByRole('link', appointment)
   await expect(community).toHaveAttribute('href', partnerUrl)
   await expect(community).toHaveAttribute('target', '_blank')
-  await page.getByRole('region', { name: 'Recyclable materials' }).press('End')
+  await button(page, 'View plastic collection details').press('End')
   await expect(button(page, 'View bulk scrap collection details')).toBeFocused()
   await page.keyboard.press('Enter')
   const bulk = page.getByRole('dialog', { name: 'Bulk scrap' })

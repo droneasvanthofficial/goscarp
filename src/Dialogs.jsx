@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Icon, Stage } from './Shared.jsx'
-import { steps, appUrl, partnerUrl, pickupTel, email } from './data.js'
+import PickupTruck from './PickupTruck.jsx'
+import { EventDetails } from './Events.jsx'
+import { content } from './data.js'
 
 function DialogShell({ kind, closeModal, children }) {
   const dialog = useRef(null)
@@ -51,27 +53,28 @@ function PickupButton({ openModal }) {
   return (
     <button className="button primary" onClick={() => openModal('booking')}>
       <Icon name="truck" />
-      Book a pickup
+      {content.hero.bookingLabel}
     </button>
   )
 }
 
 function Booking() {
+  const { hero, contact, pickupTel } = content
   return (
     <>
       <div className="booking-visual">
-        <img src="assets/van.webp" alt="" />
+        <PickupTruck className="booking-truck" />
       </div>
       <div className="dialog-body">
-        <h2 id="dialog-title">Book a pickup</h2>
-        <p>Choose a time in the GO SCRAP Android app or call our Chennai pickup team, available 24/7.</p>
-        <a className="button primary" href={appUrl} target="_blank" rel="noopener">
+        <h2 id="dialog-title">{hero.bookingLabel}</h2>
+        <p>{contact.bookingText}</p>
+        <a className="button primary" href={contact.appUrl} target="_blank" rel="noopener">
           <Icon name="store" />
-          Get it on Google Play
+          {contact.playLabel}
         </a>
         <a className="button outline" href={pickupTel}>
           <Icon name="call" />
-          Call +91 70926 16326
+          Call {contact.pickup}
         </a>
       </div>
     </>
@@ -79,30 +82,29 @@ function Booking() {
 }
 
 export function PartnerLink({ className, openModal }) {
+  const { partnerUrl, partner } = content
   return partnerUrl ? (
     <a className={className} href={partnerUrl} target="_blank" rel="noopener">
-      Request an appointment
+      {partner.button}
     </a>
   ) : (
     <button className={className} aria-haspopup="dialog" onClick={() => openModal('partner')}>
-      Request an appointment
+      {partner.button}
     </button>
   )
 }
 
 function PartnerContact() {
+  const { partner, contact, pickupTel } = content
   return (
     <div className="dialog-body registry">
-      <h2 id="dialog-title">Request an appointment</h2>
-      <p>
-        Call or email the Chennai team with your community or business name, the type of scrap and your
-        preferred pickup date. The team will confirm a time with you.
-      </p>
+      <h2 id="dialog-title">{partner.button}</h2>
+      <p>{partner.contact}</p>
       <a className="button primary" href={pickupTel}>
         <Icon name="call" />
-        Call +91 70926 16326
+        Call {contact.pickup}
       </a>
-      <a className="button outline" href={'mailto:' + email + '?subject=GO%20SCRAP%20appointment'}>
+      <a className="button outline" href={'mailto:' + contact.email + '?subject=GO%20SCRAP%20appointment'}>
         Email GO SCRAP
       </a>
     </div>
@@ -114,7 +116,7 @@ function MaterialDetails({ material, openModal }) {
   return (
     <>
       <div className="material-visual" style={{ '--tint': tint }}>
-        <img src={`assets/${image}.webp`} alt="" />
+        {image && <img src={image} alt="" />}
       </div>
       <div className="dialog-body">
         <h2 id="dialog-title">{title}</h2>
@@ -132,42 +134,38 @@ function MaterialDetails({ material, openModal }) {
 }
 
 function Founder() {
+  const { founder } = content
   return (
     <div className="dialog-body founder-info">
-      <img src="assets/founder.webp" alt="Nithish Kumar Kavidoss" />
-      <div className="eyebrow">Founder &amp; Chairman</div>
-      <h2 id="dialog-title">Nithish Kumar Kavidoss</h2>
-      <p>
-        Nithish, also known as Nithu, founded GO SCRAP to make recycling a habit in every household. His
-        vision for Zovial connects doorstep collection with fair rewards and neighbourhood education.
-      </p>
-      <blockquote>
-        “A cleaner planet isn't built by a single giant leap. It is built by millions of small handoffs at
-        millions of front doors.”
-      </blockquote>
+      <img src={founder.image} alt={founder.name} />
+      <div className="eyebrow">{founder.role}</div>
+      <h2 id="dialog-title">{founder.name}</h2>
+      <p>{founder.bio}</p>
+      <blockquote>{founder.quote}</blockquote>
     </div>
   )
 }
 
 function Registry() {
+  const { company } = content
   return (
     <div className="dialog-body registry">
       <div className="eyebrow">Company registry</div>
-      <h2 id="dialog-title">Zovial Imperium Private Limited</h2>
+      <h2 id="dialog-title">{company.name}</h2>
       <dl>
         <dt>CIN</dt>
-        <dd>U46909TN2026PTC191132</dd>
+        <dd>{company.cin}</dd>
         <dt>GSTIN</dt>
-        <dd>33AACCZ9515A1ZK</dd>
+        <dd>{company.gstin}</dd>
         <dt>D-U-N-S</dt>
-        <dd>772356468</dd>
+        <dd>{company.duns}</dd>
         <dt>Udyam</dt>
-        <dd>UDYAM-TN-02-0470604</dd>
+        <dd>{company.udyam}</dd>
         <dt>DPIIT</dt>
-        <dd>DIPP270780</dd>
+        <dd>{company.dpiit}</dd>
       </dl>
-      <p>No. 10 Ramanujakodam St., 2nd Floor, Old Washermenpet, Chennai, Tamil Nadu 600021, India.</p>
-      <a className="button primary" href="assets/certificate.png" target="_blank" rel="noopener">
+      <p>{company.address}</p>
+      <a className="button primary" href={company.certificate} target="_blank" rel="noopener">
         View DPIIT certificate
       </a>
     </div>
@@ -175,26 +173,17 @@ function Registry() {
 }
 
 function Upcycling() {
+  const { upcycling, gallery } = content
   return (
     <div className="dialog-body gallery">
-      <div className="eyebrow">Upcycling</div>
-      <h2 id="dialog-title">Made from scrap</h2>
-      <figure>
-        <img src="assets/stationery-kit.webp" alt="GO SCRAP stationery set" />
-        <figcaption>Recycled paper finds a place on the desk in notebooks and stationery.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/cork-figures.webp" alt="Miniature figures suspended from key rings" />
-        <figcaption>Used corks become hand-painted keychains.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/stool.webp" alt="Stool with a recycling symbol on its seat" />
-        <figcaption>Recovered material gives this stool a new seat.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/crafts.webp" alt="Craft display with upcycled desk organisers" />
-        <figcaption>Offcuts and packaging become colourful desk organisers.</figcaption>
-      </figure>
+      <div className="eyebrow">{upcycling.label}</div>
+      <h2 id="dialog-title">{upcycling.heading}</h2>
+      {gallery.map(({ image, alt, caption }, index) => (
+        <figure key={index}>
+          {image && <img src={image} alt={alt} />}
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))}
     </div>
   )
 }
@@ -202,6 +191,7 @@ function Upcycling() {
 const stepDuration = 5400
 
 function Walkthrough({ calm, openModal }) {
+  const { steps } = content
   const [current, setCurrent] = useState(0)
   const [status, setStatus] = useState(calm ? 'paused' : 'playing')
   const elapsed = useRef(0)
@@ -236,7 +226,7 @@ function Walkthrough({ calm, openModal }) {
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [current, playing, seek])
+  }, [current, playing, seek, steps])
 
   function togglePlayback() {
     if (status === 'finished') seek(0)
@@ -260,9 +250,9 @@ function Walkthrough({ calm, openModal }) {
             <Icon name={playing ? 'pause' : 'play'} />
           </button>
           <div className="reel" ref={reel}>
-            {steps.map(({ title }, index) => (
+            {steps.map((_, index) => (
               <button
-                key={title}
+                key={index}
                 aria-label={`Show step ${index + 1}`}
                 aria-pressed={index === current}
                 onClick={() => seek(index)}
@@ -287,12 +277,15 @@ function Walkthrough({ calm, openModal }) {
 
 export default function Dialogs({ modal, openModal, closeModal, calm }) {
   if (!modal) return null
-  const isMaterial = typeof modal === 'object'
-  const sheet = isMaterial ? 'item' : modal
+  const isMaterial = typeof modal === 'object' && 'materialIndex' in modal
+  const material = isMaterial && content.materials[modal.materialIndex]
+  if (isMaterial && !material) return null
+  const sheet = isMaterial ? 'item' : modal.event ? 'event' : modal
   const kind = sheet === 'film' || sheet === 'upcycling' ? sheet : `${sheet}-sheet`
   return (
     <DialogShell kind={kind} closeModal={closeModal}>
-      {isMaterial && <MaterialDetails material={modal} openModal={openModal} />}
+      {modal.event && <EventDetails event={modal.event} />}
+      {isMaterial && <MaterialDetails material={material} openModal={openModal} />}
       {modal === 'booking' && <Booking />}
       {modal === 'partner' && <PartnerContact />}
       {modal === 'film' && <Walkthrough calm={calm} openModal={openModal} />}

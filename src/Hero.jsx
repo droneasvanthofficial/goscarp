@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from './Shared.jsx'
-import { cargo, createPickup } from './pickup.js'
+import { content } from './data.js'
+import { cargo, createPickup, truck } from './pickup.js'
+import PickupTruck from './PickupTruck.jsx'
 import { watchViewport } from './motion.js'
 
 function usePickup(sceneRef, calm) {
@@ -137,7 +139,29 @@ function PickupPlayer({ sceneRef }) {
 }
 
 export default function Hero({ calm, toggleMotion, openModal }) {
+  const { hero, how } = content
+  const accent = hero.accent.trim()
+  const lastWord = accent.lastIndexOf(' ') + 1
   const scene = useRef(null)
+  // Keep longer edited headlines inside the space between the illustrations.
+  useLayoutEffect(() => {
+    const title = scene.current.querySelector('h1')
+    function fit() {
+      title.style.fontSize = ''
+      const available = scene.current.clientWidth * (innerWidth <= 700 ? 0.94 : innerWidth <= 900 ? 0.78 : 0.62)
+      if (title.offsetWidth > available) {
+        title.style.fontSize = parseFloat(getComputedStyle(title).fontSize) * available / title.offsetWidth + 'px'
+      }
+    }
+    fit()
+    const resize = new ResizeObserver(fit)
+    resize.observe(scene.current)
+    document.fonts.addEventListener('loadingdone', fit)
+    return () => {
+      resize.disconnect()
+      document.fonts.removeEventListener('loadingdone', fit)
+    }
+  }, [hero.headline, hero.accent])
   usePickup(scene, calm)
   const action = calm ? 'Enable motion' : 'Pause motion'
   return (
@@ -146,7 +170,7 @@ export default function Hero({ calm, toggleMotion, openModal }) {
         <div className="sky" aria-hidden="true">
           <img fetchPriority="high" className="landscape" src="assets/meadow.webp" alt="" />
         </div>
-        <div className="roof-plane" aria-hidden="true">
+        <div className="roof-plane" aria-hidden="true" style={{ aspectRatio: truck.width / truck.roofHeight }}>
           <div className="hatch" />
         </div>
         <div className="floaters" aria-hidden="true">
@@ -158,18 +182,7 @@ export default function Hero({ calm, toggleMotion, openModal }) {
         </div>
         <div className="pickup-rig" aria-hidden="true">
           <div className="rig-shadow" />
-          <div className="van-skin">
-            <img
-              fetchPriority="high"
-              className="van-image"
-              width="980"
-              height="524"
-              src="assets/van.webp"
-              alt=""
-            />
-            <div className="tyre tyre-front" />
-            <div className="tyre tyre-back" />
-          </div>
+          <PickupTruck className="pickup-vehicle" rolling />
           <span className="spark s1" />
           <span className="spark s2" />
           <span className="spark s3" />
@@ -177,14 +190,14 @@ export default function Hero({ calm, toggleMotion, openModal }) {
         <div className="hero-copy">
           <div className="location rise">
             <Icon name="location" />
-            Now serving Chennai
+            {hero.location}
           </div>
           <h1 id="main-title">
-            <span className="line">Give your scrap</span>{' '}
+            <span className="line">{hero.headline}</span>{' '}
             <span className="line accent">
-              a second{' '}
+              {accent.slice(0, lastWord)}
               <span className="ink">
-                life.
+                {accent.slice(lastWord)}
                 <svg viewBox="0 0 236 28" preserveAspectRatio="none" aria-hidden="true">
                   <path d="M5 22C71 3 153 0 228 13C198 9 140 9 83 17" />
                 </svg>
@@ -192,20 +205,20 @@ export default function Hero({ calm, toggleMotion, openModal }) {
             </span>
           </h1>
           <p className="hero-sub rise">
-            We pick up your scrap 24/7 at your doorstep.
+            {hero.subheading}
             <br />
-            Get paid instantly in cash or Green Points.
+            {hero.tagline}
           </p>
           <div className="hero-actions rise">
             <button className="button primary" aria-haspopup="dialog" onClick={() => openModal('booking')}>
               <Icon name="truck" />
-              Book a pickup
+              {hero.bookingLabel}
             </button>
             <button className="button light" aria-haspopup="dialog" onClick={() => openModal('film')}>
               <span className="play">
                 <Icon name="play" />
               </span>
-              How it works
+              {how.label}
             </button>
           </div>
         </div>

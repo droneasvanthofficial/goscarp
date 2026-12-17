@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "title": "GO SCRAP — Doorstep recycling in Chennai",
+    "description": "Book a 24/7 doorstep scrap pickup in Chennai with GO SCRAP. See what we collect and earn cash or Green Points for your recyclables."
+  },
+  "hero": {
+    "location": "Now serving Chennai",
+    "headline": "Give your scarp",
+    "accent": "a second life.",
+    "subheading": "We pick up your scrap 24/7 at your doorstep.",
+    "tagline": "Get paid instantly in cash or Green Points.",
+    "bookingLabel": "Book a pickup"
+  },
+  "events": {
+    "enabled": true,
+    "heading": "Community events"
+  },
+  "banners": [
+    {
+      "title": "Chennai Marathon",
+      "image": "assets/event-run.jpg",
+      "venue": "Chennai",
+      "date": "",
+      "time": "",
+      "description": "Run along the Chennai waterfront and help keep the course litter-free. Bring a refillable bottle and look for recycling points at the finish line.",
+      "url": "",
+      "enabled": true,
+      "example": true
+    },
+    {
+      "title": "Marina Beach Cleanup",
+      "image": "assets/event-beach.jpg",
+      "venue": "Marina Beach, Chennai",
+      "date": "",
+      "time": "",
+      "description": "Join neighbours for a morning on the shore. Small teams will collect litter and separate recyclable materials before weighing the day's collection.",
+      "url": "",
+      "enabled": true,
+      "example": true
+    },
+    {
+      "title": "Upcycling Workshop",
+      "image": "assets/event-craft.jpg",
+      "venue": "Chennai",
+      "date": "",
+      "time": "",
+      "description": "Turn a clean, empty tin into a painted planter. Try simple patterns, choose a cutting and take your new plant home.",
+      "url": "",
+      "enabled": true,
+      "example": true
+    }
+  ],
+  "how": {
+    "label": "How it works",
+    "heading": "From your door",
+    "connector": "to",
+    "accent": "something more."
+  },
+  "steps": [
+    {
+      "title": "Choose a pickup time",
+      "detail": "Select your materials, date and time in the GO SCRAP app. You can also book by phone."
+    },
+    {
+      "title": "Meet us at your door",
+      "detail": "Our team collects your sorted scrap and weighs it on a digital scale in front of you."
+    },
+    {
+      "title": "Get paid on the spot",
+      "detail": "Choose instant cash or Green Points. We send your materials on for recycling or reuse."
+    }
+  ],
+  "collection": {
+    "label": "Materials",
+    "heading": "What we collect"
+  },
+  "materials": [
+    {
+      "title": "Plastic",
+      "image": "assets/plastic.webp",
+      "tint": "#e1f2f9",
+      "tilt": -6,
+      "bulk": false,
+      "items": "PET water bottles, containers and other rigid plastics.",
+      "prep": "Empty bottles and containers before setting them aside for pickup."
+    },
+    {
+      "title": "Paper",
+      "image": "assets/paper.webp",
+      "tint": "#f3eee2",
+      "tilt": -8,
+      "bulk": false,
+      "items": "Newspapers, old books and office paper.",
+      "prep": "Stack dry paper together and keep it separate from wet waste."
+    },
+    {
+      "title": "Metal",
+      "image": "assets/metal.webp",
+      "tint": "#e8eeed",
+      "tilt": -43,
+      "bulk": false,
+      "items": "Aluminium cans, copper, iron and steel items.",
+      "prep": "Group similar metals together. Flag any large or sharp pieces when you book."
+    },
+    {
+      "title": "Cardboard",
+      "image": "assets/cardboard.webp",
+      "tint": "#f9e7cd",
+      "tilt": 15,
+      "bulk": false,
+      "items": "Delivery boxes, cartons and corrugated packaging.",
+      "prep": "Flatten empty boxes to save space and keep the cardboard dry."
+    },
+    {
+      "title": "Glass",
+      "image": "assets/glass.webp",
+      "tint": "#e0f0df",
+      "tilt": -14,
+      "bulk": false,
+      "items": "Glass drinks bottles, jars and other glass containers.",
+      "prep": "Empty the containers and keep them separate. Call the team about broken glass."
+    },
+    {
+      "title": "E-waste",
+      "image": "assets/electronics.webp",
+      "tint": "#e9e6f3",
+      "tilt": 10,
+      "bulk": false,
+      "items": "Old phones, laptops, chargers, cables and electronics.",
+      "prep": "Back up and erase personal data from your devices before collection."
+    },
+    {
+      "title": "Textiles",
+      "image": "assets/textiles.webp",
+      "tint": "#f8e9dc",
+      "tilt": -8,
+      "bulk": false,
+      "items": "Clothing, fabric offcuts and household linen.",
+      "prep": "Keep clean, dry fabric together in a separate bag."
+    },
+    {
+      "title": "Bulk scrap",
+      "image": "assets/bulk.webp",
+      "tint": "#e9efdb",
+      "tilt": 5,
+      "bulk": true,
+      "items": "Larger loads from housing communities, shops, offices and other businesses.",
+      "prep": "Tell us the kinds of material and approximate quantity so the team can coordinate collection."
+    }
+  ],
+  "mission": {
+    "label": "Our mission",
+    "heading": "More use out of",
+    "accent": "everyday things.",
+    "paragraph": "Old paper can come back as a notebook. Discarded material can become a stool. We want every household in Chennai to have a simple way to keep useful resources out of landfill.",
+    "about": "GO SCRAP is a doorstep recycling service from Zovial Imperium Private Limited. We bring collection, digital weighing and instant rewards to your home.",
+    "image": "assets/stationery-kit.webp",
+    "imageAlt": "GO SCRAP notebooks and stationery made from recycled material",
+    "secondImage": "assets/stool.webp",
+    "secondAlt": "A stool made with recovered materials",
+    "founderLabel": "Meet the founder",
+    "galleryLabel": "Explore upcycling"
+  },
+  "founder": {
+    "name": "Nithish Kumar Kavidoss",
+    "role": "Founder & Chairman",
+    "bio": "Nithish, also known as Nithu, founded GO SCRAP to make recycling a habit in every household. His vision for Zovial connects doorstep collection with fair rewards and neighbourhood education.",
+    "quote": "“A cleaner planet isn't built by a single giant leap. It is built by millions of small handoffs at millions of front doors.”",
+    "image": "assets/founder.webp"
+  },
+  "upcycling": {
+    "label": "Upcycling",
+    "heading": "Made from scrap"
+  },
+  "gallery": [
+    {
+      "image": "assets/stationery-kit.webp",
+      "alt": "GO SCRAP stationery set",
+      "caption": "Recycled paper finds a place on the desk in notebooks and stationery."
+    },
+    {
+      "image": "assets/cork-figures.webp",
+      "alt": "Miniature figures suspended from key rings",
+      "caption": "Used corks become hand-painted keychains."
+    },
+    {
+      "image": "assets/stool.webp",
+      "alt": "Stool with a recycling symbol on its seat",
+      "caption": "Recovered material gives this stool a new seat."
+    },
+    {
+      "image": "assets/crafts.webp",
+      "alt": "Craft display with upcycled desk organisers",
+      "caption": "Offcuts and packaging become colourful desk organisers."
+    }
+  ],
+  "partner": {
+    "label": "Partner with us",
+    "heading": "Bring recycling to",
+    "accent": "your community.",
+    "paragraph": "Organising a collection for an apartment association or a business? Work with our Chennai team to plan a pickup, coordinate bulk scrap and help residents sort materials.",
+    "image": "assets/truck.webp",
+    "imageAlt": "GO SCRAP’s collection vehicle",
+    "button": "Request an appointment",
+    "contact": "Call or email the Chennai team with your community or business name, the type of scrap and your preferred pickup date. The team will confirm a time with you."
+  },
+  "contact": {
+    "pickup": "+91 70926 16326",
+    "office": "+91 70926 29836",
+    "email": "zovialprivatelimited@gmail.com",
+    "appUrl": "https://play.google.com/store/apps/details?id=com.emergent.scrapifypickup.j88y76",
+    "partnerUrl": "https://www.zovial.in/#community",
+    "bookingText": "Choose a time in the GO SCRAP Android app or call our Chennai pickup team, available 24/7.",
+    "appLabel": "Get the app",
+    "playLabel": "Get it on Google Play"
+  },
+  "company": {
+    "name": "Zovial Imperium Private Limited",
+    "cin": "U46909TN2026PTC191132",
+    "gstin": "33AACCZ9515A1ZK",
+    "duns": "772356468",
+    "udyam": "UDYAM-TN-02-0470604",
+    "dpiit": "DIPP270780",
+    "address": "No. 10 Ramanujakodam St., 2nd Floor, Old Washermenpet, Chennai, Tamil Nadu 600021, India.",
+    "certificate": "assets/certificate.png",
+    "copyright": "© 2026 Zovial Imperium Private Limited"
+  }
+}

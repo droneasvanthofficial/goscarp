@@ -132,6 +132,10 @@ svg.defs {
   white-space: nowrap;
 }
 .button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
   min-height: 58px;
   font-size: 1.0625rem;
   padding: 0 1.65em;
@@ -370,6 +374,7 @@ h1 {
   color: #22473b;
 }
 .hero-actions {
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -639,7 +644,7 @@ h2 em {
 }
 .step.active .detail {
   opacity: 1;
-  max-height: 156px;
+  max-height: 280px;
   margin-top: 10px;
 }
 .stage {
@@ -783,65 +788,45 @@ h2 em {
     rotate: 15deg;
   }
 }
-/* Material shelf */
+/* Material grid */
 #materials,
 #mission {
-  padding: clamp(75px, 9vw, 155px) 0;
-  background: #fff;
   overflow: hidden;
 }
-.section-head,
-.paging,
+#materials {
+  padding-block: clamp(28px, 6svh, 88px);
+  background: #fff;
+}
 .foot-bottom,
 .founder {
   display: flex;
   align-items: center;
 }
 .section-head {
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: clamp(38px, 4.5vw, 70px);
+  margin-bottom: clamp(20px, 4svh, 46px);
 }
-.paging {
-  gap: 12px;
-  padding-bottom: 5px;
+.section-head .eyebrow {
+  margin-bottom: 12px;
 }
-.prev svg {
-  transform: rotate(180deg);
-}
-.paging .round {
-  width: 51px;
-  height: 51px;
-}
-.paging .round:disabled {
-  opacity: 0.35;
-  cursor: default;
+#materials-title {
+  font-size: clamp(2.6rem, min(5vw, 7.5svh), 5.9rem);
+  overflow-wrap: anywhere;
 }
 .catalog {
-  display: flex;
-  gap: clamp(16px, 1.75vw, 30px);
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  scroll-padding-inline: 3px;
-  padding: 5px 3px 10px;
-}
-.catalog::-webkit-scrollbar {
-  display: none;
+  --columns: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(12px, 1.45vw, 24px);
 }
 .material {
-  position: relative;
-  flex: 0 0 calc((100% - 3 * clamp(16px, 1.75vw, 30px)) / 4);
-  aspect-ratio: 0.79;
-  scroll-snap-align: start;
+  min-width: 0;
+  min-height: clamp(150px, min(24vw, 31svh), 340px);
   display: flex;
   align-items: center;
   flex-direction: column;
-  justify-content: space-between;
-  border-radius: 28px;
-  padding: 9px 0 25px;
+  border-radius: clamp(18px, 1.8vw, 28px);
+  padding: 4px 0 clamp(12px, 1.3vw, 22px);
   background: var(--tint);
   text-align: left;
   overflow: hidden;
@@ -855,12 +840,13 @@ h2 em {
   place-items: center;
   position: relative;
   width: 100%;
+  min-height: 85px;
   flex: 1;
 }
 .catalog.in .sample {
-  animation: shelf-in 0.8s var(--ease) calc(var(--order) * 90ms) backwards;
+  animation: material-in 0.65s var(--ease) calc(var(--order) * 60ms) backwards;
 }
-@keyframes shelf-in {
+@keyframes material-in {
   from {
     scale: 0.78;
     opacity: 0;
@@ -877,7 +863,7 @@ h2 em {
 .sample img {
   position: absolute;
   width: 64%;
-  height: 73%;
+  height: 78%;
   object-fit: contain;
   filter: drop-shadow(0 16px 12px #3728191f);
   transform: rotate(var(--tilt, 0deg));
@@ -895,13 +881,15 @@ h2 em {
   z-index: -1;
 }
 .material-label {
+  overflow-wrap: anywhere;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 8%;
+  gap: 4px;
+  padding: 0 7%;
   font:
-    650 clamp(1.4rem, 2.1vw, 2.15rem)/1 Brico,
+    650 clamp(1.025rem, 2vw, 2rem)/1.1 Brico,
     Arial,
     sans-serif;
   letter-spacing: -0.045em;
@@ -909,24 +897,13 @@ h2 em {
 .material-label .round {
   background: #ffffffe6;
   border: 0;
-  width: 38px;
-  height: 38px;
-  font-size: 1rem;
-}
-.progress-track {
-  height: 3px;
-  background: #e8eee5;
-  border-radius: 8px;
-  margin: 36px 3px 0;
-  overflow: hidden;
-}
-.progress-track div {
-  height: 100%;
-  width: 50%;
-  background: #14814a;
-  border-radius: 8px;
+  width: clamp(26px, 2.7vw, 38px);
+  height: auto;
+  aspect-ratio: 1;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
 }
 #mission {
+  padding: clamp(75px, 9vw, 155px) 0;
   background: #eff6e8;
 }
 .mission-grid {
@@ -1060,6 +1037,7 @@ footer {
 }
 .foot-links {
   display: grid;
+  overflow-wrap: anywhere;
   gap: 6px;
 }
 .foot-links b {

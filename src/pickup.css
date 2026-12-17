@@ -46,8 +46,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: min(15vw, 25svh);
-  aspect-ratio: 980/524;
+  width: min(19vw, 28.5svh);
   pointer-events: none;
   user-select: none;
   transform-origin: 0 0;
@@ -60,66 +59,36 @@
 .roof-plane {
   z-index: -3;
 }
-.van-skin,
-.van-image {
+.pickup-vehicle {
+  position: relative;
   width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-}
-.van-skin {
-  transform: scaleX(-1);
-  filter: hue-rotate(28deg) saturate(0.91);
-  transform-origin: center;
+  height: auto;
 }
 .rig-shadow {
   position: absolute;
-  width: 107%;
-  height: 6.2%;
-  left: -2%;
-  bottom: -1%;
+  width: 96%;
+  height: 8%;
+  left: 0;
+  bottom: -2%;
   border-radius: 50%;
   background: radial-gradient(ellipse, #122b0bbf 0%, #18331182 45%, #0c2a0a00 73%);
   filter: blur(2.5px);
 }
 .tyre {
-  position: absolute;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  width: 15.6%;
-  background-image: url(/assets/van.webp);
-  background-repeat: no-repeat;
-  background-size: 641.026% auto;
+  will-change: transform;
+  transform-origin: 0 0;
   transform: rotate(var(--spin, 0rad));
-}
-.tyre-front {
-  left: 72.2%;
-  top: 69.62%;
-  background-position: 85.545% 98.36%;
-}
-.tyre-back {
-  left: 14.75%;
-  top: 70.5%;
-  background-position: 17.477% 99.59%;
 }
 /* The far rim sits behind the objects. The near wall hides them as they drop. */
 .hatch {
   position: absolute;
-  left: 38%;
-  width: 54%;
-  bottom: 98.4%;
-  height: 11%;
+  left: 31.5%;
+  width: 37%;
+  bottom: 100%;
+  height: 14%;
   transform: scaleY(var(--open, 0));
   transform-origin: center bottom;
-  background: linear-gradient(
-    180deg,
-    #2b7730 1%,
-    #164620 10%,
-    #052e19 35%,
-    #0b3820 70%,
-    #11532e 84%,
-    #459644 86%
-  );
+  background: linear-gradient(180deg, #399767 1%, #165936 10%, #042817 20%, #073c25 76%, #13643c 95%);
   clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
   border-radius: 10% 10% 0 0;
 }
@@ -132,8 +101,8 @@
 }
 .spark {
   position: absolute;
-  left: 65%;
-  top: 0;
+  left: 50%;
+  top: 6%;
   width: 2.2%;
   aspect-ratio: 1;
   border-radius: 70% 5%;

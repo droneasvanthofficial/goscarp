@@ -62,7 +62,10 @@ dialog[open] {
   place-items: center;
   overflow: hidden;
 }
-.booking-visual img,
+.booking-truck {
+  width: 68%;
+}
+.booking-truck,
 .material-visual img {
   max-width: 68%;
   max-height: clamp(130px, 21svh, 190px);
@@ -201,7 +204,6 @@ blockquote {
   }
   .primary:hover,
   .app:hover,
-  .paging .round:not(:disabled):hover,
   .founder:hover .round,
   .material:hover .round {
     background: #005e35;
@@ -298,9 +300,6 @@ blockquote {
   }
   .mission-grid {
     gap: 7%;
-  }
-  .material {
-    flex-basis: calc((100% - 2 * clamp(16px, 1.75vw, 30px)) / 3);
   }
   .partner-copy {
     padding-inline: 6vw;
@@ -558,49 +557,38 @@ blockquote {
   h2 {
     font-size: clamp(2.65rem, 8vw, 4rem);
   }
-  #materials,
   #mission {
     padding: 65px 0;
   }
+  #materials {
+    padding-block: clamp(18px, 4svh, 48px);
+  }
   .section-head {
-    margin-bottom: 25px;
-    align-items: center;
+    margin-bottom: clamp(14px, 2.6svh, 26px);
   }
-  .section-head h2 {
-    max-width: 7.3em;
-    text-wrap: initial;
+  .section-head .eyebrow {
+    margin-bottom: 7px;
   }
-  .paging {
-    gap: 7px;
-    padding-top: 23px;
-  }
-  .paging .round {
-    width: 40px;
-    height: 40px;
-  }
-  .paging svg {
-    width: 18px;
+  #materials-title {
+    font-size: clamp(1.9rem, 9.8vw, 3rem);
   }
   .catalog {
-    gap: 13px;
+    --columns: 2;
+    gap: clamp(8px, 1.35svh, 16px);
   }
   .material {
-    flex-basis: calc((100% - 13px) / 2);
-    border-radius: 20px;
-    aspect-ratio: 0.74;
-    padding-bottom: 16px;
+    min-height: clamp(93px, min(17.4svh, 22svh - 32px), 200px);
+    padding: 2px 0 clamp(7px, 1.3svh, 14px);
+    border-radius: 16px;
+  }
+  .sample {
+    min-height: 60px;
   }
   .material-label {
-    font-size: clamp(1.2rem, 4.5vw, 1.45rem);
-    padding: 0 7%;
+    font-size: clamp(0.95rem, 4.7vw, 1.4rem);
   }
   .material-label .round {
-    width: 29px;
-    height: 29px;
-    font-size: 0.8125rem;
-  }
-  .progress-track {
-    margin-top: 18px;
+    width: clamp(22px, 6.7vw, 30px);
   }
   .mission-grid {
     display: flex;
@@ -676,19 +664,6 @@ blockquote {
   }
   .film .dialog-body {
     padding: 20px 22px 25px;
-  }
-}
-@media (max-width: 430px) {
-  .section-head h2 {
-    font-size: 2.4rem;
-    max-width: 5em;
-  }
-  .material {
-    flex-basis: 75%;
-    aspect-ratio: 0.91;
-  }
-  .material-label {
-    font-size: 1.45rem;
   }
 }
 @media (max-width: 365px) {
@@ -817,18 +792,6 @@ html.calm {
   }
 }
 @media (min-width: 701px) and (max-height: 800px) {
-  #materials {
-    padding-block: 68px;
-  }
-  #materials .section-head {
-    margin-bottom: 34px;
-  }
-  .material {
-    aspect-ratio: 0.96;
-  }
-  .progress-track {
-    margin-top: 22px;
-  }
   #mission {
     padding-block: 78px;
   }
@@ -856,5 +819,33 @@ html.calm {
 @media (max-height: 640px) and (min-width: 701px) {
   .hero-copy {
     top: 45%;
+  }
+  #materials {
+    padding-block: 16px;
+  }
+  .section-head {
+    margin-bottom: 14px;
+  }
+  .section-head .eyebrow {
+    margin-bottom: 5px;
+  }
+  #materials-title {
+    font-size: clamp(1.85rem, 7svh, 2.6rem);
+  }
+  .catalog {
+    gap: 10px;
+  }
+  .material {
+    min-height: clamp(94px, 50svh - 98px, 200px);
+    padding-block: 2px 8px;
+  }
+  .sample {
+    min-height: 58px;
+  }
+  .material-label {
+    font-size: clamp(1rem, 3.8svh, 1.5rem);
+  }
+  .material-label .round {
+    width: 24px;
   }
 }

@@ -1,4 +1,5 @@
-import { appUrl } from './data.js'
+import { content } from './data.js'
+import PickupTruck from './PickupTruck.jsx'
 
 export function Icon({ name, className = 'icon' }) {
   return (
@@ -18,10 +19,11 @@ export function Brand() {
 }
 
 export function AppLink() {
+  const { appUrl, appLabel } = content.contact
   return (
     <a className="button app" href={appUrl} target="_blank" rel="noopener">
       <Icon name="store" />
-      Get the app
+      {appLabel}
     </a>
   )
 }
@@ -40,7 +42,7 @@ export function Stage({ step, ref }) {
         <img className="prop two" src="assets/cardboard.webp" alt="" />
       </div>
       <div className="scene collect">
-        <img className="truck" src="assets/van.webp" alt="" />
+        <PickupTruck className="truck" />
         <img className="prop one" src="assets/leaf.webp" alt="" />
         <img className="prop two" src="assets/leaf.webp" alt="" />
       </div>
